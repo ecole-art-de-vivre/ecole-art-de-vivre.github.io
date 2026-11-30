@@ -1,0 +1,26 @@
+name: Mise a jour de l'application
+on:
+  push:
+    paths: ['.github/workflows/maj.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperer l'application depuis Google
+        run: |
+          curl -sSL "https://script.google.com/macros/s/AKfycbyRSrYfvle5NxXjtZOy2bU_xCdGWsWozeDUYNr4zgEoxdUOUraecuR6TJqad3iEqYvQmg/exec?f=raw" -o index.tmp
+          grep -q "ADV_API" index.tmp
+          mv index.tmp index.html
+          touch .nojekyll
+      - name: Publier si changement
+        run: |
+          git config user.name "ecole-art-de-vivre"
+          git config user.email "ecole-art-de-vivre@users.noreply.github.com"
+          git add index.html .nojekyll
+          git diff --cached --quiet || (git commit -m "Mise a jour de l'application" && git push)

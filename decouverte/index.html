@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connaissez-vous vraiment l'art de vivre ? · Quiz offert aux membres de BISSO</title>
+<meta name="description" content="Quinze questions, une seule tentative. Offert aux membres de BISSO par l'École de l'Art de Vivre.">
+<meta property="og:title" content="Connaissez-vous vraiment l'art de vivre ?">
+<meta property="og:description" content="Quinze questions, une seule tentative. Offert aux membres de BISSO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121010;--card:#1c1818;--ink:#efe8dd;--mute:#b3a898;--line:#3a322c;--gold:#b08d57;--bx:#6e1423;--ko:#d9848f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 48px}
+.hero{padding:56px 0 8px;text-align:center}
+.mono{display:inline-flex;width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;align-items:center;justify-content:center;font:italic 600 34px "Cormorant Garamond",serif;color:var(--gold)}
+.kick{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold);margin:22px 0 10px}
+h1{font-size:clamp(34px,8vw,48px)}
+p{margin:.7em 0}.mute{color:var(--mute)}
+.filet{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px 0}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+input[type=text],input[type=tel]{width:100%;padding:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+.chk input{margin-top:5px;accent-color:var(--gold)}
+.chk label{margin:0}
+.btn{display:block;width:100%;margin-top:22px;padding:16px;border:0;background:var(--bx);color:#fff;font:500 15px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;border-radius:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.err{color:var(--ko);font-size:14px;min-height:20px;margin-top:10px}
+.bar{height:3px;background:var(--line);margin:30px 0 10px}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.qn{font-size:13px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.q{font-size:clamp(26px,6vw,32px);margin:12px 0 20px}
+.opt{display:block;width:100%;text-align:left;padding:16px;margin:10px 0;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;border-radius:2px}
+.opt:hover,.opt:focus-visible{border-color:var(--gold);outline:none}
+.score{font-size:88px;color:var(--gold);text-align:center;margin:6px 0 0}
+.score small{font-size:32px;color:var(--mute)}
+.verd{text-align:center;font-size:28px}
+.dom{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:6px;border:1px solid var(--gold)}.dots i.on{background:var(--gold)}
+.rev{background:var(--card);border-left:2px solid var(--gold);padding:14px 16px;margin:12px 0;font-size:15px}
+.rev b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;margin-bottom:4px}
+.cta{border:1px solid var(--gold);padding:26px 20px;margin-top:30px;text-align:center}
+.cta h2{font-size:30px}
+.contact{font-size:16px;line-height:1.9;margin-top:14px}.contact a{color:var(--gold)}
+.foot{text-align:center;font:italic 15px "Cormorant Garamond",serif;color:var(--mute);margin-top:34px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<main class="wrap">
+
+<section id="sIntro">
+  <div class="hero"><span class="mono">AdV</span></div>
+  <div class="kick" style="text-align:center">Offert aux membres de BISSO</div>
+  <h1 style="text-align:center">Connaissez-vous vraiment l'art de vivre&nbsp;?</h1>
+  <p class="mute">Le vin, la table, les spiritueux, le vestiaire, les bonnes manières : nous pensons tous les connaître. Quinze questions vont vous le dire franchement.</p>
+  <p><b>Une seule tentative.</b> Les réponses ne s'affichent pas pendant le quiz. Comptez cinq minutes.</p>
+  <div class="filet"></div>
+  <label for="fNom">Prénom et nom</label><input id="fNom" type="text" autocomplete="name">
+  <label for="fTel">Numéro WhatsApp</label><input id="fTel" type="tel" autocomplete="tel" placeholder="6XX XX XX XX">
+  <div class="chk"><input id="fOk" type="checkbox"><label for="fOk">J'accepte que l'École de l'Art de Vivre conserve mon résultat et me recontacte au sujet de ses formations.</label></div>
+  <button class="btn" id="bGo">Commencer le quiz</button>
+  <div class="err" id="eIntro" role="alert"></div>
+</section>
+
+<section id="sQuiz" hidden>
+  <div class="bar"><i id="pBar"></i></div>
+  <div class="qn" id="qN"></div>
+  <h2 class="q" id="qT"></h2>
+  <div id="qO"></div>
+</section>
+
+<section id="sRes" hidden>
+  <div class="kick" style="text-align:center;margin-top:40px">Votre résultat</div>
+  <div class="score serif" id="rS"></div>
+  <p class="verd serif" id="rV"></p>
+  <p class="mute" id="rM" style="text-align:center"></p>
+  <div class="filet"></div>
+  <h3>Par domaine</h3>
+  <div id="rD"></div>
+  <div id="rRev"></div>
+  <div class="cta">
+    <h2>Pour en savoir plus et devenir un expert de l'art de vivre</h2>
+    <p>Inscrivez-vous à <b>l'École de l'Art de Vivre</b> par Ramez Folifack : un parcours en cinq modules, des dégustations commentées et un certificat signé.</p>
+    <a class="btn" id="bWa" target="_blank" rel="noopener">Je m'inscris sur WhatsApp</a>
+    <div class="contact">Ramez Folifack<br><a href="tel:+237699825067">699 82 50 67</a><br><span id="cMail"><!--ADRESSE_EMAIL--></span></div>
+  </div>
+</section>
+
+<p class="foot">L'École de l'Art de Vivre · par Ramez Folifack</p>
+</main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyRSrYfvle5NxXjtZOy2bU_xCdGWsWozeDUYNr4zgEoxdUOUraecuR6TJqad3iEqYvQmg/exec";
+const WA="237699825067", KEY="adv_bisso_quiz";
+const DOM={V:"Vins et champagnes",T:"Table et accords",S:"Spiritueux et cigares",H:"Vestiaire et montres",M:"Savoir-vivre"};
+// [domaine, question, [bonne réponse, leurre, leurre], explication]
+const Q=[
+["V","Un grand vin rouge structuré se sert à :",["16 à 18 °C","20 à 25 °C, « chambré » à la température de la pièce","10 à 12 °C, bien frais"],"À Douala, la pièce dépasse souvent 28 °C : servi « chambré », un grand rouge devient lourd et alcooleux."],
+["V","Au restaurant, le sommelier vous fait goûter le vin. C'est pour :",["Détecter un éventuel défaut, comme un vin bouchonné","Savoir si le vin vous plaît","Vérifier qu'il est à la bonne température"],"On goûte pour repérer un défaut, pas pour donner son avis : un vin qui ne plaît pas ne se renvoie pas."],
+["V","Sur une étiquette de champagne, « Brut » signifie :",["Peu sucré","Puissant et fort en alcool","Non filtré, à l'état brut"],"« Brut » indique un faible dosage en sucre ; le « Demi-sec » est nettement plus sucré."],
+["T","Dans un dîner à la française, le pain se pose :",["Sur la nappe ou sur une petite assiette, à gauche","Dans l'assiette, à côté du plat","À droite, près des verres"],"Pain à gauche, verres à droite : c'est la géographie de toute table bien dressée."],
+["T","Repas terminé, vos couverts se posent :",["Côte à côte dans l'assiette, parallèles","Croisés en X sur l'assiette","De part et d'autre de l'assiette"],"Couverts parallèles : le service comprend que vous avez fini ; croisés, que vous faites une pause."],
+["T","Devant un plat très pimenté, ce qui apaise le mieux :",["Un vin blanc frais, légèrement sucré","Un grand rouge tannique et puissant","Un alcool fort pour « couper » le piment"],"Le piment se dissout dans le gras et le sucre ; l'alcool fort et les tanins accentuent la brûlure."],
+["S","Un whisky « single malt » :",["Vient d'une seule distillerie, à base d'orge maltée","Vient d'un seul et même fût","A vieilli au moins 12 ans"],"« Single » désigne la distillerie, pas le fût ; un « single cask » est encore autre chose."],
+["S","Pour allumer un cigare :",["Allumette de cèdre ou briquet butane, en chauffant le pied sans le toucher","Briquet à essence, en tirant fort dès la première flamme","À la bougie, en le faisant tourner dans la flamme"],"L'essence et la cire de bougie donnent leur goût au tabac : la flamme doit être neutre."],
+["S","Pour finir un cigare :",["On le pose et on le laisse s'éteindre seul","On l'écrase dans le cendrier","On le trempe pour l'éteindre"],"Écraser un cigare libère une odeur âcre : l'amateur le laisse s'éteindre dignement."],
+["H","Debout, avec une veste à deux boutons :",["On ferme celui du haut, jamais celui du bas","On ferme les deux","On n'en ferme aucun"],"Le dernier bouton ne se ferme jamais : la veste est coupée pour être portée ainsi."],
+["H","Les chaussettes, avec un costume, se choisissent :",["Hautes, assorties au pantalon","Assorties aux chaussures","Courtes, c'est plus frais"],"Le tibia ne doit jamais apparaître quand on s'assoit, et la chaussette prolonge le pantalon."],
+["H","On vous propose une Rolex « neuve » à moitié prix, sans boîte ni papiers :",["On s'abstient : elle est presque toujours fausse ou volée","C'est une bonne affaire à saisir","C'est normal en dehors des boutiques"],"Une montre de prestige s'achète chez un revendeur agréé, avec ses papiers."],
+["M","Un verre à pied se tient :",["Par le pied","Par le calice, à pleine main","Peu importe, c'est une mode"],"La main réchauffe le vin et marque le verre : on le tient par le pied."],
+["M","En voiture avec chauffeur, la place d'honneur est :",["À l'arrière droite","À l'avant, à côté du chauffeur","À l'arrière gauche"],"L'arrière droit, côté trottoir, revient à l'invité d'honneur ; la place avant vient en dernier."],
+["M","À table, l'hôte qui sert le vin :",["Goûte d'abord, sert ses invités, se sert en dernier","Se sert en premier pour montrer l'exemple","Sert les hommes avant les femmes"],"L'hôte goûte pour vérifier le vin, puis sert tout le monde avant lui-même."]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const api=(fn,arg)=>fetch(API,{method:"POST",body:JSON.stringify({fn,arg})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.err);return j.r});
+const normTel=t=>{let d=String(t).replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===9)d="237"+d;return d};
+let st={nom:"",tel:"",i:0,rep:[],ord:[]};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){["sIntro","sQuiz","sRes"].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
+async function go(){
+  const nom=$("fNom").value.trim(),tel=normTel($("fTel").value),e=$("eIntro");
+  if(nom.length<3){e.textContent="Indiquez votre prénom et votre nom.";return}
+  if(tel.length<11){e.textContent="Indiquez un numéro WhatsApp valide.";return}
+  if(!$("fOk").checked){e.textContent="Cochez la case pour continuer.";return}
+  $("bGo").disabled=true;e.textContent="Un instant…";
+  try{const r=await api("decouverteVerif",{tel});if(r&&r.deja){e.textContent="Ce numéro a déjà passé le quiz : une seule tentative par personne.";$("bGo").disabled=false;return}}catch(x){}
+  e.textContent="";st={nom,tel,i:0,rep:[],ord:Q.map(()=>shuffle([0,1,2]))};store.set({etat:"encours",nom,tel});show("sQuiz");ask()}
+function ask(){const q=Q[st.i];$("pBar").style.width=(st.i/Q.length*100)+"%";$("qN").textContent=`Question ${st.i+1} sur ${Q.length} · ${DOM[q[0]]}`;$("qT").textContent=q[1];
+  const o=$("qO");o.innerHTML="";st.ord[st.i].forEach(k=>{const b=document.createElement("button");b.className="opt";b.textContent=q[2][k];b.onclick=()=>{st.rep.push(k);st.i++;st.i<Q.length?ask():fin()};o.appendChild(b)})}
+function fin(){const s=st.rep.filter(k=>k===0).length,dom={};Object.keys(DOM).forEach(d=>dom[d]=0);Q.forEach((q,i)=>{if(st.rep[i]===0)dom[q[0]]++});
+  const r={etat:"fini",nom:st.nom,tel:st.tel,s,n:Q.length,dom,rep:st.rep,d:Date.now()};store.set(r);res(r);
+  api("decouverte",{nom:st.nom,tel:st.tel,s,n:Q.length,dom,ua:navigator.userAgent}).catch(()=>{})}
+function res(r){show("sRes");$("rS").innerHTML=`${r.s}<small> / ${r.n}</small>`;
+  const v=r.s===r.n?["Remarquable.","Un sans-faute. La formation vous ouvrira ce qu'un quiz ne mesure pas : la cave, les accords fins, la haute horlogerie."]:r.s>=12?["Un connaisseur, à affiner.","Vous avez de solides repères. Quelques détails vous trahissent encore, et ce sont eux qui font la différence."]:r.s>=8?["Un amateur prometteur.","Vous connaissez l'essentiel, mais plusieurs idées reçues vous ont piégé. C'est normal : on les entend partout."]:["Des bases à construire.","Rassurez-vous : beaucoup partent de là. Les bons réflexes s'apprennent vite, avec méthode."];
+  $("rV").textContent=v[0];$("rM").textContent=v[1];
+  $("rD").innerHTML=Object.keys(DOM).map(d=>`<div class="dom"><span>${DOM[d]}</span><span class="dots" aria-label="${r.dom[d]} sur 3">${[0,1,2].map(i=>`<i class="${i<r.dom[d]?"on":""}"></i>`).join("")}</span></div>`).join("");
+  const miss=Q.filter((q,i)=>r.rep[i]!==0),k=miss.length-2;
+  $("rRev").innerHTML=miss.length?`<div class="filet"></div><h3>Deux réponses offertes</h3>`+miss.slice(0,2).map(q=>`<div class="rev"><b>${esc(q[1])}</b>Bonne réponse : ${esc(q[2][0])}. ${esc(q[3])}</div>`).join("")+(k>0?`<p class="mute">${k>1?`Les ${k} autres réponses vous attendent`:"La dernière réponse vous attend"} en formation.</p>`:""):"";
+  const t=`Bonjour Ramez, j'ai fait le quiz de l'Art de Vivre (${r.s}/${r.n}). Je souhaite m'inscrire à l'École de l'Art de Vivre. ${r.nom}`;
+  $("bWa").href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  $("bWa").onclick=()=>{api("decouverteInteret",{tel:r.tel}).catch(()=>{})}}
+$("bGo").onclick=go;
+const prev=store.get();
+if(prev&&prev.etat==="fini")res(prev);
+else if(prev&&prev.etat==="encours"){$("eIntro").textContent="Ce quiz a déjà été commencé sur cet appareil : une seule tentative par personne.";$("bGo").disabled=true}
+</script>
+</body></html>

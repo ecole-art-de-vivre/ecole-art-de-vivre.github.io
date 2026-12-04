@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connaissez-vous vraiment l'art de vivre ? · Quiz offert aux membres de BISSO</title>
-<meta name="description" content="Quinze questions, une seule tentative. Offert aux membres de BISSO par l'École de l'Art de Vivre.">
+<title>Connaissez-vous vraiment l'art de vivre ? · Quiz de l'École de l'Art de Vivre</title>
+<meta name="description" content="Quinze questions, une seule tentative. Par l'École de l'Art de Vivre.">
 <meta property="og:title" content="Connaissez-vous vraiment l'art de vivre ?">
-<meta property="og:description" content="Quinze questions, une seule tentative. Offert aux membres de BISSO.">
+<meta property="og:description" content="Quinze questions, cinq minutes, une seule tentative.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,7 @@ input[type=text],input[type=tel]{width:100%;padding:14px;border:1px solid var(--
 
 <section id="sIntro">
   <div class="hero"><span class="mono">AdV</span></div>
-  <div class="kick" style="text-align:center">Offert aux membres de BISSO</div>
+  <div class="kick" style="text-align:center" id="kOffre">&nbsp;</div>
   <h1 style="text-align:center">Connaissez-vous vraiment l'art de vivre&nbsp;?</h1>
   <p class="mute">Le vin, la table, les spiritueux, le vestiaire, les bonnes manières : nous pensons tous les connaître. Quinze questions vont vous le dire franchement.</p>
   <p><b>Une seule tentative.</b> Les réponses ne s'affichent pas pendant le quiz. Comptez cinq minutes.</p>
@@ -92,6 +92,9 @@ const API="https://script.google.com/macros/s/AKfycbyRSrYfvle5NxXjtZOy2bU_xCdGWs
 const WA="237699825067", KEY="adv_bisso_quiz";
 const DOM={V:"Vins et champagnes",T:"Table et accords",S:"Spiritueux et cigares",H:"Vestiaire et montres",M:"Savoir-vivre"};
 // [domaine, question, [bonne réponse, leurre, leurre], explication]
+// Provenance : ?de=bisso (défaut), ?de=amis, ou toute autre étiquette courte
+const DE=((new URLSearchParams(location.search).get("de")||"bisso").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,20))||"bisso";
+const OFFRE={bisso:"Offert aux membres de BISSO",amis:"Offert par Ramez Folifack"};
 const Q=[
 ["V","Un grand vin rouge structuré se sert à :",["16 à 18 °C","20 à 25 °C, « chambré » à la température de la pièce","10 à 12 °C, bien frais"],"À Douala, la pièce dépasse souvent 28 °C : servi « chambré », un grand rouge devient lourd et alcooleux."],
 ["V","Au restaurant, le sommelier vous fait goûter le vin. C'est pour :",["Détecter un éventuel défaut, comme un vin bouchonné","Savoir si le vin vous plaît","Vérifier qu'il est à la bonne température"],"On goûte pour repérer un défaut, pas pour donner son avis : un vin qui ne plaît pas ne se renvoie pas."],
@@ -129,7 +132,7 @@ function ask(){const q=Q[st.i];$("pBar").style.width=(st.i/Q.length*100)+"%";$("
   const o=$("qO");o.innerHTML="";st.ord[st.i].forEach(k=>{const b=document.createElement("button");b.className="opt";b.textContent=q[2][k];b.onclick=()=>{st.rep.push(k);st.i++;st.i<Q.length?ask():fin()};o.appendChild(b)})}
 function fin(){const s=st.rep.filter(k=>k===0).length,dom={};Object.keys(DOM).forEach(d=>dom[d]=0);Q.forEach((q,i)=>{if(st.rep[i]===0)dom[q[0]]++});
   const r={etat:"fini",nom:st.nom,tel:st.tel,s,n:Q.length,dom,rep:st.rep,d:Date.now()};store.set(r);res(r);
-  api("decouverte",{nom:st.nom,tel:st.tel,s,n:Q.length,dom,ua:navigator.userAgent}).catch(()=>{})}
+  api("decouverte",{nom:st.nom,tel:st.tel,s,n:Q.length,dom,de:DE,ua:"["+DE+"] "+navigator.userAgent}).catch(()=>{})}
 function res(r){show("sRes");$("rS").innerHTML=`${r.s}<small> / ${r.n}</small>`;
   const v=r.s===r.n?["Remarquable.","Un sans-faute. La formation vous ouvrira ce qu'un quiz ne mesure pas : la cave, les accords fins, la haute horlogerie."]:r.s>=12?["Un connaisseur, à affiner.","Vous avez de solides repères. Quelques détails vous trahissent encore, et ce sont eux qui font la différence."]:r.s>=8?["Un amateur prometteur.","Vous connaissez l'essentiel, mais plusieurs idées reçues vous ont piégé. C'est normal : on les entend partout."]:["Des bases à construire.","Rassurez-vous : beaucoup partent de là. Les bons réflexes s'apprennent vite, avec méthode."];
   $("rV").textContent=v[0];$("rM").textContent=v[1];
@@ -139,6 +142,7 @@ function res(r){show("sRes");$("rS").innerHTML=`${r.s}<small> / ${r.n}</small>`;
   const t=`Bonjour Ramez, j'ai fait le quiz de l'Art de Vivre (${r.s}/${r.n}). Je souhaite m'inscrire à l'École de l'Art de Vivre. ${r.nom}`;
   $("bWa").href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   $("bWa").onclick=()=>{api("decouverteInteret",{tel:r.tel}).catch(()=>{})}}
+$("kOffre").textContent=OFFRE[DE]||"Offert par l'École de l'Art de Vivre";
 $("bGo").onclick=go;
 const prev=store.get();
 if(prev&&prev.etat==="fini")res(prev);

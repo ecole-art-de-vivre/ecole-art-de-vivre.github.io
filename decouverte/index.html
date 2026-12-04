@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connaissez-vous vraiment l'art de vivre ? · Quiz de l'École de l'Art de Vivre</title>
-<meta name="description" content="Quinze questions, une seule tentative. Par l'École de l'Art de Vivre.">
+<title>Connaissez-vous vraiment l'art de vivre ? · The Connoisseur’s Circle</title>
+<meta name="description" content="Quinze questions, une seule tentative. Un quiz du Connoisseur’s Circle, by Ramez Folifack.">
 <meta property="og:title" content="Connaissez-vous vraiment l'art de vivre ?">
 <meta property="og:description" content="Quinze questions, cinq minutes, une seule tentative.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ input[type=text],input[type=tel]{width:100%;padding:14px;border:1px solid var(--
 <main class="wrap">
 
 <section id="sIntro">
-  <div class="hero"><span class="sig">Ramez Folifack</span></div>
+  <div class="hero"><div style="font:500 12px Jost,sans-serif;letter-spacing:.38em;color:var(--gold)">THE CONNOISSEUR’S</div><div style="font:italic 600 64px/1 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin-top:6px">Circle</div><div style="width:130px;height:1px;background:var(--gold);margin:12px auto 8px"></div><div style="font:italic 500 18px 'Cormorant Garamond',Georgia,serif;color:var(--mute)">by Ramez Folifack</div></div>
   <div class="kick" style="text-align:center" id="kOffre">&nbsp;</div>
   <h1 style="text-align:center">Connaissez-vous vraiment l'art de vivre&nbsp;?</h1>
   <p class="mute">Le vin, la table, les spiritueux, le vestiaire, les bonnes manières : nous pensons tous les connaître. Quinze questions vont vous le dire franchement.</p>
@@ -57,7 +57,7 @@ input[type=text],input[type=tel]{width:100%;padding:14px;border:1px solid var(--
   <div class="filet"></div>
   <label for="fNom">Prénom et nom</label><input id="fNom" type="text" autocomplete="name">
   <label for="fTel">Numéro WhatsApp</label><input id="fTel" type="tel" autocomplete="tel" placeholder="6XX XX XX XX">
-  <div class="chk"><input id="fOk" type="checkbox"><label for="fOk">J'accepte que l'École de l'Art de Vivre conserve mon résultat et me recontacte au sujet de ses formations.</label></div>
+  <div class="chk"><input id="fOk" type="checkbox"><label for="fOk">J'accepte que The Connoisseur’s Circle conserve mon résultat et me recontacte au sujet de ses formations.</label></div>
   <button class="btn" id="bGo">Commencer le quiz</button>
   <div class="err" id="eIntro" role="alert"></div>
 </section>
@@ -80,13 +80,13 @@ input[type=text],input[type=tel]{width:100%;padding:14px;border:1px solid var(--
   <div id="rRev"></div>
   <div class="cta">
     <h2>Pour en savoir plus et devenir un expert de l'art de vivre</h2>
-    <p>Inscrivez-vous à <b>l'École de l'Art de Vivre</b> par Ramez Folifack : un parcours en cinq modules, des dégustations commentées et un certificat signé.</p>
+    <p>Inscrivez-vous au <b>Connoisseur’s Circle</b> by Ramez Folifack : un parcours en cinq modules, des dégustations commentées et un certificat signé.</p>
     <a class="btn" id="bWa" target="_blank" rel="noopener">Je m'inscris sur WhatsApp</a>
     <div class="contact">Ramez Folifack<br><a href="tel:+237699825067">699 82 50 67</a><br><span id="cMail"><!--ADRESSE_EMAIL--></span></div>
   </div>
 </section>
 
-<p class="foot">L'École de l'Art de Vivre · par Ramez Folifack</p>
+<p class="foot">The Connoisseur’s Circle · by Ramez Folifack</p>
 </main>
 <script>
 const API="https://script.google.com/macros/s/AKfycbyRSrYfvle5NxXjtZOy2bU_xCdGWsWozeDUYNr4zgEoxdUOUraecuR6TJqad3iEqYvQmg/exec";
@@ -140,10 +140,10 @@ function res(r){show("sRes");$("rS").innerHTML=`${r.s}<small> / ${r.n}</small>`;
   $("rD").innerHTML=Object.keys(DOM).map(d=>`<div class="dom"><span>${DOM[d]}</span><span class="dots" aria-label="${r.dom[d]} sur 3">${[0,1,2].map(i=>`<i class="${i<r.dom[d]?"on":""}"></i>`).join("")}</span></div>`).join("");
   const miss=Q.filter((q,i)=>r.rep[i]!==0),k=miss.length-2;
   $("rRev").innerHTML=miss.length?`<div class="filet"></div><h3>Deux réponses offertes</h3>`+miss.slice(0,2).map(q=>`<div class="rev"><b>${esc(q[1])}</b>Bonne réponse : ${esc(q[2][0])}. ${esc(q[3])}</div>`).join("")+(k>0?`<p class="mute">${k>1?`Les ${k} autres réponses vous attendent`:"La dernière réponse vous attend"} en formation.</p>`:""):"";
-  const t=`Bonjour Ramez, j'ai fait le quiz de l'Art de Vivre (${r.s}/${r.n}). Je souhaite m'inscrire à l'École de l'Art de Vivre. ${r.nom}`;
+  const t=`Bonjour Ramez, j'ai fait le quiz du Connoisseur’s Circle (${r.s}/${r.n}). Je souhaite m'inscrire au Connoisseur’s Circle. ${r.nom}`;
   $("bWa").href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   $("bWa").onclick=()=>{api("decouverteInteret",{tel:r.tel}).catch(()=>{})}}
-$("kOffre").textContent=OFFRE[DE]||"Offert par l'École de l'Art de Vivre";
+$("kOffre").textContent=OFFRE[DE]||"Offert par The Connoisseur’s Circle";
 $("bGo").onclick=go;
 const prev=store.get();
 if(prev&&prev.etat==="fini")res(prev);

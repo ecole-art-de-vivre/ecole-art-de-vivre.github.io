@@ -1,0 +1,26 @@
+name: Quiz decouverte BISSO
+on:
+  push:
+    paths: ['.github/workflows/quiz.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '41 * * * *'
+permissions:
+  contents: write
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperer le quiz depuis Google
+        run: |
+          mkdir -p decouverte
+          curl -sSL "https://script.google.com/macros/s/AKfycbyRSrYfvle5NxXjtZOy2bU_xCdGWsWozeDUYNr4zgEoxdUOUraecuR6TJqad3iEqYvQmg/exec?f=quiz" -o quiz.tmp
+          grep -q "decouverteVerif" quiz.tmp
+          mv quiz.tmp decouverte/index.html
+      - name: Publier si changement
+        run: |
+          git config user.name "ecole-art-de-vivre"
+          git config user.email "ecole-art-de-vivre@users.noreply.github.com"
+          git add decouverte/index.html
+          git diff --cached --quiet || (git commit -m "Quiz decouverte BISSO" && git pull --rebase && git push)
